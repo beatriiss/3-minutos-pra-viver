@@ -1,0 +1,339 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+#game-container {
+    width: 800px;
+    height: 600px;
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* === TELAS === */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 40px;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* === TELA INICIAL === */
+#start-screen h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+#start-screen p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    text-align: center;
+    max-width: 600px;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+/* === TELA DE JOGO === */
+#game-screen {
+    background: none;
+    justify-content: flex-start;
+    padding: 0;
+}
+
+#hud {
+    width: 100%;
+    padding: 20px 30px;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    z-index: 10;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+#phase-info {
+    color: #ffd700;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+#timer {
+    color: #4CAF50;
+    font-size: 1.4rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+#timer.warning {
+    color: #ff4444;
+    animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1); 
+        opacity: 1;
+    }
+    50% { 
+        transform: scale(1.1); 
+        opacity: 0.7;
+    }
+}
+
+#score {
+    color: #64B5F6;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+#game-canvas {
+    width: 100%;
+    flex: 1;
+    background: #2d4059;
+    cursor: pointer;
+    display: block;
+}
+
+/* === MENSAGENS DE EVENTOS === */
+#event-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 40px;
+    background: rgba(255, 68, 68, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 1000;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+#event-message.show {
+    opacity: 1;
+}
+
+#event-message.good {
+    background: rgba(76, 175, 80, 0.95);
+}
+
+/* === TELA DE GAME OVER === */
+#gameover-screen h1 {
+    font-size: 3.5rem;
+    color: #ff6b6b;
+    margin-bottom: 1rem;
+    animation: shake 0.5s;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+#gameover-screen p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    text-align: center;
+}
+
+/* === TELA DE VITÓRIA === */
+#victory-screen h1 {
+    font-size: 3.5rem;
+    color: #4ecdc4;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.reflection {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #ffe66d;
+    margin-bottom: 2rem;
+    text-align: center;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+#final-stats {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 25px 40px;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#final-stats div {
+    margin: 10px 0;
+    text-align: center;
+}
+
+/* === INFORMAÇÕES ADICIONAIS === */
+.game-info {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 30px 0;
+    text-align: left;
+    max-width: 600px;
+}
+
+.game-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.game-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.game-info li {
+    font-size: 1rem;
+    padding: 10px;
+    margin: 5px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+/* === RESPONSIVO === */
+@media (max-width: 850px) {
+    body {
+        padding: 10px;
+    }
+
+    #game-container {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/3;
+    }
+    
+    #start-screen h1, 
+    #gameover-screen h1, 
+    #victory-screen h1 {
+        font-size: 2.5rem;
+    }
+    
+    #hud {
+        font-size: 1rem;
+        padding: 15px 20px;
+    }
+    
+    #timer {
+        font-size: 1.2rem;
+    }
+    
+    button {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    #event-message {
+        font-size: 1.2rem;
+        padding: 15px 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    #game-container {
+        border-radius: 10px;
+    }
+
+    .screen {
+        padding: 20px;
+    }
+
+    #start-screen h1,
+    #gameover-screen h1,
+    #victory-screen h1 {
+        font-size: 2rem;
+    }
+
+    #hud {
+        font-size: 0.9rem;
+        padding: 12px 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    #timer {
+        font-size: 1.1rem;
+    }
+
+    button {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+    }
+
+    .game-info {
+        padding: 15px;
+    }
+
+    .game-info li {
+        font-size: 0.9rem;
+    }
+}

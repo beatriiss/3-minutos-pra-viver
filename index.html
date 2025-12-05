@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobrevivendo ao Dia </title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- MENSAGEM DE EVENTOS -->
+    <div id="event-message"></div>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <div id="game-container">
+        <!-- TELA INICIAL -->
+        <div id="start-screen" class="screen active">
+            <h1>🌆 Sobrevivendo ao Dia </h1>
+            <p>Ajude Clara a coletar tudo que precisa em cada fase do dia!</p>
+            
+            <div class="game-info">
+                <h3>📋 Como Jogar:</h3>
+                <ul>
+                    <li>⬅️➡️ Use as <strong>setas</strong> ou <strong>A/D</strong> para mover</li>
+                    <li>🖱️ Ou use o <strong>mouse</strong> para controlar Clara</li>
+                    <li>📦 Colete os objetos que caem antes do tempo acabar</li>
+                    <li>⚠️ Cuidado com os eventos aleatórios!</li>
+                    <li>✅ Complete todas as 3 fases para vencer</li>
+                </ul>
+            </div>
+
+            <button id="start-btn">COMEÇAR JOGO</button>
+        </div>
+
+        <!-- TELA DE JOGO -->
+        <div id="game-screen" class="screen">
+            <div id="hud">
+                <div id="phase-info">
+                    FASE <span id="current-phase">1</span>/3 - <span id="phase-name">QUARTO</span>
+                </div>
+                <div id="timer">
+                    ⏱️ Tempo: <span id="time-left">60</span>s
+                </div>
+                <div id="score">
+                    📦 Objetos: <span id="objects-collected">0</span>/<span id="objects-total">10</span>
+                </div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+        </div>
+
+        <!-- TELA GAME OVER -->
+        <div id="gameover-screen" class="screen">
+            <h1>😰 Tempo Esgotado!</h1>
+            <p>Clara não conseguiu juntar tudo a tempo...</p>
+            <button id="retry-btn">TENTAR NOVAMENTE</button>
+        </div>
+
+        <!-- TELA VITÓRIA -->
+        <div id="victory-screen" class="screen">
+            <h1>🎉 Clara Sobreviveu!</h1>
+            <p class="reflection">Você conseguiu passar por todas as fases!</p>
+            <div id="final-stats"></div>
+            <button id="restart-btn">JOGAR NOVAMENTE</button>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
